@@ -41,6 +41,16 @@ export async function replaceBook(req, res, id) {
     sendJson(res,200,book);
 }
 
+export async function updateBook(req, res, id) {
+    const body = await parseBody(req);
+    const now = new Date().toISOString();
+    const books = await readFile();
+    const book = books.find((obj) => obj.id === id);
+    Object.assign(book, body, {updatedAt: now});
+    await writeFile(books);
+    sendJson(res,200,book);
+}
+
 export async function deleteBook(req, res, id) {
     const books = await readFile();
     const newBooks = books.filter((obj) => obj.id !== id);

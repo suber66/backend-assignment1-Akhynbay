@@ -1,4 +1,4 @@
-import { getInfo, getBooks, createBook, getBookById, deleteBook, replaceBook } from "./router.js";
+import { getInfo, getBooks, createBook, getBookById, deleteBook, replaceBook, updateBook } from "./router.js";
 import { sendJson } from "./utils.js";
 
 export async function handleRoute(req, res) {
@@ -25,6 +25,9 @@ export async function handleRoute(req, res) {
     }
     if (method == "PUT" && match) {
         return replaceBook(req, res, match[1]);
+    }
+    if (method == "PATCH" && match) {
+        return updateBook(req, res, match[1]);
     }
 
     sendJson(res, 404, {error: "Route not found"});
