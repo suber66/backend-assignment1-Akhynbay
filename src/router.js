@@ -30,6 +30,17 @@ export async function createBook(req, res) {
     sendJson(res,201,book,bookId);
 }
 
+export async function replaceBook(req, res, id) {
+    const body = await parseBody(req);
+    const now = new Date().toISOString();
+    const books = await readFile();
+    const newBooks = books.filter((obj) => obj.id !== id);
+    const book = {id: id, createdAt: now, updatedAt: now, tittle: body.tittle, author: body.author};
+    newBooks.push(book);
+    await writeFile(newBooks);
+    sendJson(res,200,book);
+}
+
 export async function deleteBook(req, res, id) {
     const books = await readFile();
     const newBooks = books.filter((obj) => obj.id !== id);
