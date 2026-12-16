@@ -10,7 +10,8 @@ export async function handleRoute(req, res) {
         return getInfo(req, res);
     } 
     if (method == "GET" && path == "/api/books") {
-        return getBooks(req, res);
+        const author = url.searchParams.get("author").toLowerCase();
+        return getBooks(req, res, author);
     }
     if (method == "POST" && path == "/api/books") {
         return createBook(req, res);
