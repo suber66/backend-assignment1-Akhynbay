@@ -1,5 +1,5 @@
 export function sendJson(res, status, data, id = null) {
-    res.setHeader('Content-Type', 'application/json');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
     if (id != null) {
         res.setHeader('Location', `/api/books/${id}`);
     }
@@ -11,7 +11,7 @@ export function sendNotAllowed(res, allowedMethods) {
     const allow = Array.isArray(allowedMethods) ? allowedMethods.join(', ') : allowedMethods;
     res.writeHead(405, {
         'Allow': allow,
-        'Content-Type': 'application/json',
+        'Content-Type': 'application/json; charset=utf-8',
     });
     res.end(JSON.stringify({error: "Method not Allowed"}));
 }
