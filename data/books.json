@@ -4,13 +4,17 @@
     "createdAt": "2026-12-16T08:10:03.729Z",
     "updatedAt": "2026-12-16T08:10:03.729Z",
     "tittle": "ABC",
-    "author": "AAA"
+    "author": "AAA",
+    "year": 2008,
+    "isRead": false
   },
   {
     "id": "68f3d719-61c2-44ba-aa7b-ec3c3ca99f69",
     "createdAt": "2026-12-16T09:13:40.341Z",
-    "updatedAt": "2026-12-16T09:24:17.330Z",
+    "updatedAt": "2026-12-16T10:43:45.020Z",
     "tittle": "ABC",
-    "author": "TUV"
+    "author": "TUV",
+    "year": 2025,
+    "isRead": true
   }
 ]
