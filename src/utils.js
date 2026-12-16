@@ -1,6 +1,10 @@
-export function sendJson(res, status, data) {
-    res.writeHead(status, {'Content-Type': 'application/json'})
-    res.end(JSON.stringify(data))
+export function sendJson(res, status, data, id = null) {
+    res.setHeader('Content-Type', 'application/json');
+    if (id != null) {
+        res.setHeader('Location', `/api/books/${id}`);
+    }
+    res.writeHead(status);
+    res.end(JSON.stringify(data));
 }
 
 export async function parseBody(req) {
@@ -12,5 +16,11 @@ export async function parseBody(req) {
     if (!raw) {
         return {};
     }
-    return JSON.parse(raw);
+    try {
+        return JSON.parse(raw);
+    } catch {
+        const err = new Error('Wrong JSON body');
+        err.statusCode = 400;
+        throw err;
+    }
 }

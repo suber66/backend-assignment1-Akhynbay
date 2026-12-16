@@ -10,11 +10,29 @@ export async function getBooks(req, res) {
     sendJson(res,200,books);
 }
 
+export async function getBookById(req, res, id) {
+    const books = await readFile();
+    const book = books.find((obj) => obj.id === id);
+    if (!book) {
+        return sendJson(res, 404, {error: "Book not found"});
+    }
+    sendJson(res,200,book);
+}
+
 export async function createBook(req, res) {
     const body = await parseBody(req);
-    const book = {tittle: body.tittle, author: body.author};
+    const now = new Date().toISOString();
+    const bookId = crypto.randomUUID();
+    const book = {id: bookId, createdAt: now, updatedAt: now, tittle: body.tittle, author: body.author};
     const books = await readFile();
     books.push(book);
     await writeFile(books);
-    sendJson(res,201,book);
+    sendJson(res,201,book,bookId);
+}
+
+export async function deleteBook(req, res, id) {
+    const books = await readFile();
+    const newBooks = books.filter((obj) => obj.id !== id);
+    await writeFile(newBooks);
+    sendJson(res,204,{});
 }

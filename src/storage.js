@@ -4,8 +4,16 @@ import path from 'node:path';
 const FILE_PATH = path.resolve('data', 'books.json');
 
 export async function readFile() {
-    const content = await fs.readFile(FILE_PATH, 'utf-8');
-    return JSON.parse(content);
+    try {
+        const content = await fs.readFile(FILE_PATH, 'utf-8');
+        return JSON.parse(content);
+    } catch(err) {
+        if (err.code == 'ENOENT') {
+            await writeFile([]);
+            return [];
+        }
+        throw err;
+    }
 }
 
 export async function writeFile(content) {
