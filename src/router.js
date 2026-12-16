@@ -9,7 +9,7 @@ export async function getInfo(req, res) {
 export async function getBooks(req, res, author = null) {
     const books = await readFile();
     if (author != null) {
-        const filteredBooks = books.filter((obj) => obj.author.toLowerCase() === author);
+        const filteredBooks = books.filter((obj) => obj.author.toLowerCase() === author.toLowerCase());
         return sendJson(res,200,filteredBooks);
     }
     sendJson(res,200,books);

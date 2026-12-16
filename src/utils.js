@@ -7,6 +7,15 @@ export function sendJson(res, status, data, id = null) {
     res.end(JSON.stringify(data));
 }
 
+export function sendNotAllowed(res, allowedMethods) {
+    const allow = Array.isArray(allowedMethods) ? allowedMethods.join(', ') : allowedMethods;
+    res.writeHead(405, {
+        'Allow': allow,
+        'Content-Type': 'application/json',
+    });
+    res.end(JSON.stringify({error: "Method not Allowed"}));
+}
+
 export async function parseBody(req) {
     const chunks = [];
     for await (const chunk of req) {
